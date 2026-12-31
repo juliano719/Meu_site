@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Plataforma de questões e revisão para concursos públicos.">
+  <title>Rota TJAM | Plataforma de Questões</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Rota TJAM início">
+      <span class="brand-mark">R</span><span><b>ROTA</b><small>TJAM • QUESTÕES</small></span>
+    </a>
+    <div class="side-label">ESTUDOS</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="questoes"><span>▦</span> Resolver questões</button>
+      <button class="nav-item" data-view="erradas"><span>↻</span> Revisar erradas <em id="wrongNavCount">0</em></button>
+      <button class="nav-item" data-view="desempenho"><span>◷</span> Meu desempenho</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-label">PROJETO</div>
+      <div class="side-note"><span class="live-dot"></span> Banco local de questões</div>
+      <p>Sem cadastro e sem envio de respostas para um servidor.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <div><span class="eyebrow">ÁREA DE TREINAMENTO</span><h1 id="pageTitle">Resolver questões</h1></div>
+      <div class="top-actions"><span class="status-pill"><i></i> Modo de estudo</span><span class="avatar">TJ</span></div>
+    </header>
+    <section class="welcome" id="welcome">
+      <div><span class="eyebrow light">SUA PREPARAÇÃO, UM PASSO À FRENTE</span><h2>Construa sua aprovação<br><strong>questão por questão.</strong></h2><p>Treine, entenda seus erros e acompanhe sua evolução para o TJAM.</p></div>
+      <div class="welcome-stat"><span>QUESTÕES NO BANCO</span><b id="heroTotal">06</b><small>Questões demonstrativas</small></div>
+      <div class="hero-orb"></div>
+    </section>
+    <section class="metrics" id="metrics">
+      <article class="metric-card"><span class="metric-icon blue">▤</span><div><small>Respondidas</small><b id="answeredMetric">0</b><small class="muted">questões concluídas</small></div></article>
+      <article class="metric-card"><span class="metric-icon green">✓</span><div><small>Acertos</small><b id="correctMetric">0</b><small class="muted">respostas corretas</small></div></article>
+      <article class="metric-card"><span class="metric-icon amber">◎</span><div><small>Aproveitamento</small><b id="rateMetric">0%</b><small class="muted">sobre respondidas</small></div></article>
+      <article class="metric-card"><span class="metric-icon rose">↻</span><div><small>Para revisar</small><b id="wrongMetric">0</b><small class="muted">questões erradas</small></div></article>
+    </section>
+    <section class="content-grid" id="questionView">
+      <div class="question-column">
+        <div class="section-heading"><div><span class="eyebrow">TREINO DIRECIONADO</span><h2>Banco de questões</h2></div><span class="question-counter" id="questionCounter">Questão 1 de 6</span></div>
+        <div class="filter-bar">
+          <label>Disciplina<select id="disciplineFilter"><option value="">Todas as disciplinas</option></select></label>
+          <label>Assunto<select id="topicFilter"><option value="">Todos os assuntos</option></select></label>
+          <label>Banca<select id="boardFilter"><option value="">Todas as bancas</option></select></label>
+          <button class="clear-filter" id="clearFilters">Limpar</button>
+        </div>
+        <article class="question-card">
+          <div class="question-meta"><span class="tag" id="disciplineTag">Disciplina</span><span class="meta-dot">•</span><span id="topicText">Assunto</span><span class="difficulty" id="difficulty">Média</span></div>
+          <div class="question-source" id="sourceText">Banca • origem</div>
+          <h3 id="questionText">Carregando questão...</h3>
+          <form id="answerForm"><div class="options" id="options"></div><div class="answer-actions"><button class="primary-btn" type="submit" id="submitBtn">Confirmar resposta <span>→</span></button><button class="text-btn" type="button" id="skipBtn">Pular questão</button></div></form>
+          <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+          <div class="question-footer"><button class="text-btn" id="prevBtn">← Anterior</button><button class="text-btn" id="nextBtn">Próxima →</button></div>
+        </article>
+      </div>
+      <aside class="right-column">
+        <article class="side-card progress-card"><div class="card-title"><h3>Seu progresso</h3><span>↗</span></div><div class="progress-ring" id="progressRing"><div><b id="progressPercent">0%</b><small>concluído</small></div></div><p id="progressCaption">Responda questões para acompanhar seu avanço.</p></article>
+        <article class="side-card"><div class="card-title"><h3>Como estudar</h3><span>✦</span></div><ul class="study-tips"><li><b>1.</b><span>Leia o enunciado com atenção.</span></li><li><b>2.</b><span>Escolha uma alternativa antes de ver o comentário.</span></li><li><b>3.</b><span>Revise a fundamentação e as demais opções.</span></li></ul></article>
+        <article class="side-card source-card"><span class="eyebrow">CONTEÚDO</span><h3>Referências verificáveis.</h3><p>Os comentários indicam legislação e fontes para orientar sua revisão.</p></article>
+      </aside>
+    </section>
+    <section class="secondary-view hidden" id="wrongView"><div class="section-heading"><div><span class="eyebrow">FIXAÇÃO</span><h2>Revisão de questões erradas</h2><p>Volte aos pontos em que precisa melhorar.</p></div></div><div id="wrongList" class="review-list"></div></section>
+    <section class="secondary-view hidden" id="statsView"><div class="section-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Meu desempenho</h2><p>Resumo das respostas registradas neste navegador.</p></div></div><div class="stats-grid" id="statsDetails"></div></section>
+    <footer>ROTA TJAM <span>•</span> Protótipo front-end · Seus resultados ficam apenas neste navegador.</footer>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
